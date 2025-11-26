@@ -1,0 +1,345 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navegación */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+            padding: 30px 60px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: white;
+        }
+
+        /* Secciones */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-behavior: smooth;
+        }
+
+        /* INICIO */
+        #inicio {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=800&fit=crop') center/cover;
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        /* DESTINOS */
+        #destinos {
+            background: white;
+            flex-direction: column;
+            padding: 80px 60px;
+        }
+
+        #destinos h2 {
+            font-size: 48px;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .destinos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .destino-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .destino-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .destino-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .destino-info {
+            padding: 25px;
+            background: white;
+        }
+
+        .destino-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .destino-info p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* OFERTAS */
+        #ofertas {
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c4 100%);
+            flex-direction: column;
+            padding: 80px 60px;
+        }
+
+        #ofertas h2 {
+            font-size: 48px;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #333;
+        }
+
+        .ofertas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .oferta-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .oferta-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .oferta-card h3 {
+            font-size: 24px;
+            color: #d4856a;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .oferta-price {
+            font-size: 28px;
+            color: #333;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .oferta-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #d4856a;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #c46d52;
+        }
+
+        /* CONTACTO */
+        #contacto {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1200&h=800&fit=crop') center/cover;
+            flex-direction: column;
+            padding: 80px 60px;
+        }
+
+        #contacto h2 {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .form-container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 2px #d4856a;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #d4856a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: #c46d52;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                gap: 30px;
+                padding: 20px;
+            }
+
+            nav a {
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            #destinos, #ofertas, #contacto {
+                padding: 60px 30px;
+            }
+
+            #destinos h2, #ofertas h2, #contacto h2 {
+                font-size: 36px;
+            }
+
+            .destinos-grid, .ofertas-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Strada Felice - Pantallas de Vuelos</title>
+    <link rel="stylesheet" href="css/stylePantallas.css" />
+  </head>
+  <body>
+    <!-- Navegación -->
+    <header>
+      <nav>
+        <a href="index.html" class="nav-link">INICIO</a>
+        <a href="#pantallas" class="nav-link active">PANTALLAS</a>
+      </nav>
+    </header>
+
+    <!-- INICIO -->
+    <section id="inicio">
+      <div class="hero-content">
+        <h1>PANTALLAS DE VUELOS</h1>
+        <p>Visualiza tus reservaciones de viaje</p>
+      </div>
+    </section>
+
+    <!-- PANTALLAS -->
+    <section id="pantallas">
+      <h2>PANTALLAS</h2>
+
+      <!-- Grupo Mónaco - México -->
+      <div class="grupo-viajes">
+        <h3>🇲🇨 Mónaco → México</h3>
+        <div class="galeria-grid">
+          <div class="imagen-card" onclick="abrirModal(this)">
+            <img
+              src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/12c4b668-d0ed-4dfe-a990-9936eb10093b"
+              alt="Monaco-Mexico1"
+            />
+            <div class="imagen-overlay">
+              <div class="zoom-icon">🔍</div>
+            </div>
+          </div>
+
+          <div class="imagen-card" onclick="abrirModal(this)">
+            <img
+              src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/8318abb3-d25c-43b3-b65a-6e7732c56c04"
+              alt="Monaco-Mexico2"
+            />
+            <div class="imagen-overlay">
+              <div class="zoom-icon">🔍</div>
+            </div>
+          </div>
+
+          <div class="imagen-card" onclick="abrirModal(this)">
+            <img
+              src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/04114234-a695-49cc-9879-ae2c5d0d5a2b"
+              alt="Monaco-Mexico3"
+            />
+            <div class="imagen-overlay">
+              <div class="zoom-icon">🔍</div>
+            </div>
+          </div>
+
+          <div class="imagen-card" onclick="abrirModal(this)">
+            <img
+              src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/c1feda27-facb-4a9d-8e38-12214e87dd7b"
+              alt="Monaco-Mexico-resume"
+            />
+            <div class="imagen-overlay">
+              <div class="zoom-icon">🔍</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo Italia - México -->
+      <div class="grupo-viajes">
+        <h3>🇮🇹 Italia → México</h3>
+        <div class="galeria-grid">
+          <div class="imagen-card" onclick="abrirModal(this)">
+            <img
+              src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/ec136edb-8e38-42dc-94aa-12c883262681"
+              alt="Italia-Mexico1"
+            />
+            <div class="imagen-overlay">
+              <div class="zoom-icon">🔍</div>
+            </div>
+          </div>
+
+          <div class="imagen-card" onclick="abrirModal(this)">
+            <img
+              src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/97285c87-7462-4dfe-917b-50bf68c70b2c"
+              alt="Italia-Mexico2"
+            />
+            <div class="imagen-overlay">
+              <div class="zoom-icon">🔍</div>
+            </div>
+          </div>
+
+          <div class="imagen-card" onclick="abrirModal(this)">
+            <img
+              src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/8ae314ce-860f-464d-97a6-83e07f580f5a"
+              alt="Italia-Mexico3"
+            />
+            <div class="imagen-overlay">
+              <div class="zoom-icon">🔍</div>
+            </div>
+          </div>
+
+          <div class="imagen-card" onclick="abrirModal(this)">
+            <img
+              src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/95eeb5a9-ffd7-45c5-8d05-fe483891a624"
+              alt="Italia-Mexico-resume"
+            />
+            <div class="imagen-overlay">
+              <div class="zoom-icon">🔍</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal para ver imagen completa -->
+    <div id="modal" class="modal" onclick="cerrarModal(event)">
+      <div class="modal-content">
+        <span class="close-modal" onclick="cerrarModal()">&times;</span>
+        <img id="modal-img" src="" alt="Imagen ampliada" />
+      </div>
+    </div>
+
+    <script>
+      // Navegación activa
+      const navLinks = document.querySelectorAll(".nav-link");
+      const sections = document.querySelectorAll("section");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (scrollY >= sectionTop - 200) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href").slice(1) === current) {
+            link.classList.add("active");
+          }
+        });
+      });
+
+      // Scroll suave
+      navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+
+          // Solo aplicamos el scroll suave si el link empieza con #
+          if (href.startsWith("#")) {
+            e.preventDefault();
+            const targetId = href.slice(1);
+            const targetSection = document.getElementById(targetId);
+
+            // Verificamos que la sección exista antes de hacer scroll
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: "smooth" });
+            }
+          }
+          // Si no empieza con # (como index.html), el navegador actuará normal
+        });
+      });
+
+      // Modal de imágenes
+      function abrirModal(elemento) {
+        const img = elemento.querySelector("img");
+        const modal = document.getElementById("modal");
+        const modalImg = document.getElementById("modal-img");
+
+        modalImg.src = img.src;
+        modal.style.display = "block";
+        document.body.style.overflow = "hidden";
+      }
+
+      function cerrarModal(event) {
+        if (event && event.target.id !== "modal") return;
+
+        const modal = document.getElementById("modal");
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+
+      // Cerrar modal con tecla ESC
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          cerrarModal();
+        }
+      });
+    </script>
+  </body>
+</html>
